@@ -1,0 +1,101 @@
+/* ============================================================
+   行业趋势路径页 · 区间轨迹模块（2026-12-20 上线）
+   仅新模块自有样式；日期按钮 / 行业多选 / 日历 / tooltip 复用
+   interactive.css + trend-v6.css 的既有类
+   ============================================================ */
+
+.track-section {
+  margin-top: 10px;
+  padding-top: 30px;
+  border-top: 1px solid var(--hairline);
+}
+
+.track-head {
+  margin-bottom: 4px;
+}
+
+.track-head h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.track-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* 起始=浅灰（对照感），结束=墨黑（基准感），与上方模块口径一致 */
+.track-section .dp-tag-start {
+  background: #9A9A9A;
+}
+
+.track-chart-area {
+  min-height: 360px;
+}
+
+#track-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+/* 轨迹连线：逐段着色（由旧→新，旧段更淡） */
+.tp-seg {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+/* 轨迹点：位置=(x,y) 大小=连续性 颜色=当日红/蓝；由旧→新不透明度递增 */
+.tp-dot {
+  cursor: pointer;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1;
+  transition: stroke-width .15s ease;
+}
+
+.tp-dot.active {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.track-sector {
+  transition: opacity .18s ease;
+}
+
+.track-sector.dim {
+  opacity: 0.10;
+}
+
+/* 终点标签（行业名） */
+.tp-end-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.tp-empty {
+  fill: var(--ink-faint);
+  font-size: 15px;
+  text-anchor: middle;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* tooltip 内的小字提示行（区间第 N 个数据日） */
+.track-chart-area .tooltip .tt-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2px;
+}

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/interactive.css?v=21">
   <link rel="stylesheet" href="css/trend-v6.css?v=1">
+  <link rel="stylesheet" href="css/trend-v7.css?v=1">
 </head>
 <body>
 
@@ -102,6 +103,50 @@
         <p class="caption">圆点=各行业在基准/对照时间的强弱位置 · 基准有颜色、对照为灰色 · 虚线箭头指向行业移动方向 · 数据来自用户提供的精确底层数据</p>
       </div>
 
+      <!-- ============ 区间轨迹模块（1220 上线） ============ -->
+      <section class="interactive-wrap track-section" id="tp-section">
+        <div class="track-head">
+          <h2>区间轨迹</h2>
+          <p class="track-sub">选择行业与起止日期，查看区间内每个数据日的点：位置 = 波动性 × 强弱水平，大小 = 连续性，颜色 = 当日红/蓝</p>
+        </div>
+
+        <div class="controls trend-controls">
+          <div class="trend-dates">
+            <div class="datepicker-wrap" id="tp-start-wrap">
+              <button type="button" class="date-picker-btn" id="tp-start-btn" aria-haspopup="dialog">
+                <span class="dp-tag dp-tag-start">起始</span><span id="tp-start-label">–</span><span class="dp-caret">▾</span>
+              </button>
+            </div>
+            <div class="datepicker-wrap" id="tp-end-wrap">
+              <button type="button" class="date-picker-btn" id="tp-end-btn" aria-haspopup="dialog">
+                <span class="dp-tag">结束</span><span id="tp-end-label">–</span><span class="dp-caret">▾</span>
+              </button>
+            </div>
+            <div class="datepicker-pop" id="tp-pop" role="dialog" aria-label="选择日期" hidden></div>
+          </div>
+          <div class="sector-pick">
+            <div class="sp-head">
+              <span>行业多选</span>
+              <button type="button" class="sp-btn" id="tp-all">全选</button>
+              <button type="button" class="sp-btn" id="tp-none">清空</button>
+              <span id="tp-count" class="count-tag"></span>
+            </div>
+            <div class="sp-list" id="tp-list"></div>
+          </div>
+          <button id="tp-play" class="ctrl-btn" type="button">▶ 按时间播放</button>
+          <span id="tp-dot-count" class="count-tag"></span>
+        </div>
+
+        <div class="trend-datebar" id="tp-rangebar">–</div>
+
+        <div class="chart-area track-chart-area">
+          <svg id="track-chart" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-label="行业区间轨迹图"></svg>
+          <div id="track-tooltip" class="tooltip" role="tooltip"></div>
+        </div>
+
+        <p class="caption">轨迹线连接同一行业相邻数据日的点 · 越新的点越深、线越实 · 悬停任一点查看当日详情 · 点多时建议缩小日期区间或减少行业</p>
+      </section>
+
     </article>
   </main>
 
@@ -115,6 +160,8 @@
   <script>document.write('<'+'script src="https://cdn.jsdelivr.net/gh/blueykkytuta/gaia-blog@main/js/sector-data-1216.js"><'+'/script>')</script>
   <script>window.SECTOR_DB||document.write('<'+'script src="js/sector-data-1216.js"><'+'/script>')</script>
   <script src="js/sector-trend-path-v8.js?v=1"></script>
+  <script>document.write('<'+'script src="https://cdn.jsdelivr.net/gh/blueykkytuta/gaia-blog@main/js/sector-track-1220.js"><'+'/script>')</script>
+  <script>window.__SECTOR_TRACK||document.write('<'+'script src="js/sector-track-1220.js"><'+'/script>')</script>
   <script>document.write('<'+'script src="https://cdn.jsdelivr.net/gh/blueykkytuta/gaia-blog@main/js/guard-0814b.js" onload="window.__g_guard=1"><'+'/script>')</script>
   <script>window.__g_guard||document.write('<'+'script src="js/guard-0814b.js"><'+'/script>')</script>
 
